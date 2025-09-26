@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - Refined Design</title>
+    <meta name="description" content="Manage your luxury marble and stone furniture inventory with Refined Design's comprehensive inventory system.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inventory.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Refined Design</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#collections" class="nav-link">Collections</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="inventory.html" class="nav-link active">Inventory</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Inventory Header -->
+    <section class="inventory-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Inventory Management</h1>
+                <p>Manage your luxury marble and stone furniture collection with precision and ease</p>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-cube"></i>
+                        <div class="stat-info">
+                            <h3 id="totalItems">0</h3>
+                            <p>Total Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="availableItems">0</h3>
+                            <p>Available</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <h3 id="pendingOrders">0</h3>
+                            <p>Pending Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-info">
+                            <h3 id="totalValue">AED 0</h3>
+                            <p>Total Value</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Controls -->
+    <section class="inventory-controls">
+        <div class="container">
+            <div class="controls-bar">
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search inventory...">
+                    </div>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="dining-tables">Dining Tables</option>
+                        <option value="coffee-tables">Coffee Tables</option>
+                        <option value="countertops">Countertops</option>
+                        <option value="statement-furniture">Statement Furniture</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="sold">Sold</option>
+                        <option value="reserved">Reserved</option>
+                        <option value="custom">Custom Order</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openAddItemModal()">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportInventory()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="btn btn-secondary" onclick="printInventory()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Table -->
+    <section class="inventory-table-section">
+        <div class="container">
+            <div class="table-container">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Item Details</th>
+                            <th>Category</th>
+                            <th>Material</th>
+                            <th>Dimensions</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <!-- Inventory items will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add/Edit Item Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Item</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="itemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemName">Item Name *</label>
+                            <input type="text" id="itemName" name="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Category *</label>
+                            <select id="itemCategory" name="itemCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="dining-tables">Dining Tables</option>
+                                <option value="coffee-tables">Coffee Tables</option>
+                                <option value="countertops">Countertops</option>
+                                <option value="statement-furniture">Statement Furniture</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemMaterial">Material *</label>
+                            <select id="itemMaterial" name="itemMaterial" required>
+                                <option value="">Select Material</option>
+                                <option value="carrara-marble">Carrara Marble</option>
+                                <option value="calacatta-gold">Calacatta Gold</option>
+                                <option value="statuario-marble">Statuario Marble</option>
+                                <option value="travertine">Travertine</option>
+                                <option value="granite">Granite</option>
+                                <option value="quartzite">Quartzite</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemStatus">Status *</label>
+                            <select id="itemStatus" name="itemStatus" required>
+                                <option value="available">Available</option>
+                                <option value="sold">Sold</option>
+                                <option value="reserved">Reserved</option>
+                                <option value="custom">Custom Order</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemLength">Length (cm)</label>
+                            <input type="number" id="itemLength" name="itemLength" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemWidth">Width (cm)</label>
+                            <input type="number" id="itemWidth" name="itemWidth" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemHeight">Height (cm)</label>
+                            <input type="number" id="itemHeight" name="itemHeight" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemPrice">Price (AED) *</label>
+                            <input type="number" id="itemPrice" name="itemPrice" required step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCost">Cost (AED)</label>
+                            <input type="number" id="itemCost" name="itemCost" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemDescription">Description</label>
+                        <textarea id="itemDescription" name="itemDescription" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemImage">Image URL</label>
+                        <input type="url" id="itemImage" name="itemImage" placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemNotes">Notes</label>
+                        <textarea id="itemNotes" name="itemNotes" rows="2"></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div id="itemDetailsModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="detailsTitle">Item Details</h2>
+                <span class="close" onclick="closeDetailsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="item-details-content">
+                    <div class="item-image-section">
+                        <div class="item-image" id="detailsImage">
+                            <i class="fas fa-image"></i>
+                            <p>No Image Available</p>
+                        </div>
+                    </div>
+                    <div class="item-info-section">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Name:</label>
+                                <span id="detailsName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Category:</label>
+                                <span id="detailsCategory">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Material:</label>
+                                <span id="detailsMaterial">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Status:</label>
+                                <span id="detailsStatus">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Dimensions:</label>
+                                <span id="detailsDimensions">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Price:</label>
+                                <span id="detailsPrice">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Cost:</label>
+                                <span id="detailsCost">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Profit Margin:</label>
+                                <span id="detailsMargin">-</span>
+                            </div>
+                        </div>
+                        <div class="description-section">
+                            <label>Description:</label>
+                            <p id="detailsDescription">-</p>
+                        </div>
+                        <div class="notes-section">
+                            <label>Notes:</label>
+                            <p id="detailsNotes">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Refined Design</h3>
+                    <p>Crafting luxury marble and stone furniture for the most discerning clients across the UAE.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#collections">Collections</a></li>
+                        <li><a href="inventory.html">Inventory</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Dubai & Abu Dhabi, UAE</p>
+                    <p>+971 XX XXX XXXX</p>
+                    <p>info@refineddesign.ae</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Refined Design. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/inventory.js"></script>
+</body>
+</html>

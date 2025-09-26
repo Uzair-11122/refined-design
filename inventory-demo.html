@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Demo - Refined Design</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inventory.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Refined Design</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="inventory.html" class="nav-link active">Inventory</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Demo Header -->
+    <section class="inventory-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Inventory Management System</h1>
+                <p>Complete luxury furniture inventory management with advanced features</p>
+                <div class="demo-features">
+                    <div class="feature-highlight">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Add Items</h3>
+                        <p>Add new marble and stone furniture pieces with detailed specifications</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <i class="fas fa-search"></i>
+                        <h3>Search & Filter</h3>
+                        <p>Find items quickly with advanced search and category filtering</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Analytics</h3>
+                        <p>Track inventory statistics, values, and profit margins</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <i class="fas fa-download"></i>
+                        <h3>Export Data</h3>
+                        <p>Export inventory data for reporting and backup purposes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Guide -->
+    <section class="quick-start">
+        <div class="container">
+            <h2>Quick Start Guide</h2>
+            <div class="guide-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Add Your First Item</h3>
+                        <p>Click the "Add Item" button to start building your inventory. Fill in details like name, category, material, dimensions, and price.</p>
+                        <button class="btn btn-primary" onclick="window.open('inventory.html', '_blank')">
+                            <i class="fas fa-plus"></i> Try Adding an Item
+                        </button>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Search & Filter</h3>
+                        <p>Use the search bar to find specific items by name, ID, or material. Filter by category or status to narrow down results.</p>
+                        <button class="btn btn-secondary" onclick="window.open('inventory.html', '_blank')">
+                            <i class="fas fa-search"></i> Try Searching
+                        </button>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Manage Items</h3>
+                        <p>View detailed information, edit specifications, or remove items from your inventory. All changes are automatically saved.</p>
+                        <button class="btn btn-secondary" onclick="window.open('inventory.html', '_blank')">
+                            <i class="fas fa-cog"></i> Manage Inventory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features-overview">
+        <div class="container">
+            <h2>System Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Data Management</h3>
+                    <ul>
+                        <li>Add, edit, and delete inventory items</li>
+                        <li>Automatic data persistence</li>
+                        <li>Unique item identification</li>
+                        <li>Comprehensive item details</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-filter"></i>
+                    <h3>Search & Filter</h3>
+                    <ul>
+                        <li>Real-time search functionality</li>
+                        <li>Category-based filtering</li>
+                        <li>Status-based filtering</li>
+                        <li>Multi-criteria search</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Analytics & Reports</h3>
+                    <ul>
+                        <li>Real-time inventory statistics</li>
+                        <li>Total value calculations</li>
+                        <li>Profit margin tracking</li>
+                        <li>Status distribution</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Responsive Design</h3>
+                    <ul>
+                        <li>Mobile-friendly interface</li>
+                        <li>Tablet optimization</li>
+                        <li>Touch-friendly controls</li>
+                        <li>Cross-device compatibility</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Data Security</h3>
+                    <ul>
+                        <li>Local data storage</li>
+                        <li>Automatic backups</li>
+                        <li>Data export capabilities</li>
+                        <li>Privacy protection</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Keyboard Shortcuts</h3>
+                    <ul>
+                        <li>Ctrl/Cmd + N: Add item</li>
+                        <li>Ctrl/Cmd + F: Focus search</li>
+                        <li>Escape: Close modals</li>
+                        <li>Quick navigation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Data Preview -->
+    <section class="sample-data">
+        <div class="container">
+            <h2>Sample Inventory Items</h2>
+            <p>The system comes pre-loaded with sample luxury furniture items to demonstrate functionality:</p>
+            <div class="sample-items">
+                <div class="sample-item">
+                    <div class="item-preview">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="item-info">
+                        <h4>Calacatta Gold Dining Table</h4>
+                        <p>Premium marble dining table with dramatic veining</p>
+                        <span class="price">AED 45,000</span>
+                    </div>
+                </div>
+                <div class="sample-item">
+                    <div class="item-preview">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <div class="item-info">
+                        <h4>Carrara Marble Coffee Table</h4>
+                        <p>Classic marble coffee table with subtle veining</p>
+                        <span class="price">AED 18,000</span>
+                    </div>
+                </div>
+                <div class="sample-item">
+                    <div class="item-preview">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="item-info">
+                        <h4>Statuario Kitchen Countertop</h4>
+                        <p>Premium marble countertop with bold veining</p>
+                        <span class="price">AED 32,000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-actions">
+                <button class="btn btn-primary" onclick="window.open('inventory.html', '_blank')">
+                    <i class="fas fa-external-link-alt"></i> Open Full Inventory System
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Refined Design</h3>
+                    <p>Luxury marble and stone furniture inventory management system.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Main Website</a></li>
+                        <li><a href="inventory.html">Inventory System</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Refined Design. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .demo-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-highlight {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-highlight:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-highlight i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .feature-highlight h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-highlight p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .quick-start {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: #8B4513;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .step-content p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .features-overview {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .sample-data {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .sample-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sample-item {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .sample-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-preview {
+            width: 60px;
+            height: 60px;
+            background: #8B4513;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .item-info h4 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .item-info p {
+            margin-bottom: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 1.1rem;
+        }
+
+        .demo-actions {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .demo-features {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sample-items {
+                grid-template-columns: 1fr;
+            }
+
+            .sample-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
